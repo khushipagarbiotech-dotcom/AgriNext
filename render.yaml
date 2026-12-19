@@ -1,9 +1,10 @@
+
 # Render Blueprint for the AgriNext FastAPI backend.
 services:
   - type: web
-        plan: free
     name: agrinext-api
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
@@ -11,5 +12,3 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.3
-      # CORS defaults to * so the first deploy works. For tighter access,
-      # set CORS_ORIGINS to your exact Netlify URL in Render's environment.
