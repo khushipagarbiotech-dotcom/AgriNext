@@ -15,7 +15,7 @@ describe("every navigation route renders", () => {
     it(`renders ${route}`, () => {
       const { container } = render(<MemoryRouter initialEntries={[route]}><App /></MemoryRouter>);
       expect(container.querySelector("h1")).not.toBeNull();
-      expect(container.textContent).toContain("© 2026 AgriNext Team");
+      expect(container.textContent).toContain("© 2026 OmicsDB Team");
       expect(container.textContent).toContain("Khushi Pagar and Nikhil Gosavi");
       expect(container.textContent).not.toContain("Page not found");
     });

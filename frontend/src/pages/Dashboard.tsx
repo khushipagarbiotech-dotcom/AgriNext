@@ -23,7 +23,7 @@ export default function Dashboard() {
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <section className="card p-6">
           <h2 className="text-lg font-bold">Service status</h2>
-          {down ? <p className="mt-3 text-sm">The AgriNext API is not reachable. Start the backend (see QUICKSTART.md).</p> : !s ? <p className="mt-3 text-sm text-mute">Checking…</p> : (
+          {down ? <p className="mt-3 text-sm">The OmicsDB API is not reachable. Start the backend (see QUICKSTART.md).</p> : !s ? <p className="mt-3 text-sm text-mute">Checking…</p> : (
             <ul className="mt-3 space-y-2 text-sm">
               <li className="flex items-center gap-2">{dot(true)} Local tools (DNA, ORF, protein, alignment)</li>
               <li className="flex items-center gap-2">{dot(s.pubmed)} PubMed search</li>

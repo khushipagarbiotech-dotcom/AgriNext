@@ -11,7 +11,7 @@ export const navGroups: { title: string; items: NavItem[] }[] = [
     { to: "/protein-analysis", label: "Protein Analysis" }, { to: "/orf-finder", label: "ORF Finder" },
     { to: "/alignment", label: "Sequence Alignment" }, { to: "/blast", label: "NCBI BLAST" },
     { to: "/clustal-omega", label: "Clustal Omega" }, { to: "/pubmed", label: "PubMed" } ] },
-  { title: "AgriNext", items: [
-    { to: "/about", label: "About AgriNext" }, { to: "/team", label: "Team" }, { to: "/contact", label: "Contact" }, { to: "/settings", label: "Settings" } ] },
+  { title: "OmicsDB", items: [
+    { to: "/about", label: "About OmicsDB" }, { to: "/team", label: "Team" }, { to: "/contact", label: "Contact" }, { to: "/settings", label: "Settings" } ] },
 ];
 export const allRoutes = navGroups.flatMap((g) => g.items.map((i) => i.to));

@@ -16,7 +16,7 @@ export default function Layout() {
   const nav = (
     <nav aria-label="Main" className="flex h-full flex-col gap-6 overflow-y-auto p-4">
       <Link to="/" className="flex items-center gap-3 px-2 py-1">
-        <Logo /><span className="font-display text-xl font-extrabold text-white">AgriNext</span>
+       <Logo /><span className="font-display text-xl font-extrabold text-white">OmicsDB</span>
       </Link>
       {navGroups.map((g) => (
         <div key={g.title}>
@@ -46,8 +46,8 @@ export default function Layout() {
       )}
       <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-surface/90 px-4 py-2.5 backdrop-blur sm:px-8">
         <button className="btn-ghost lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X size={18} /> : <Menu size={18} />}</button>
-        <Link to="/" className="font-display text-lg font-extrabold lg:hidden">AgriNext</Link>
-        <div className="hidden text-sm text-mute lg:block">Biotechnology · Bioinformatics · Agriculture</div>
+        <Link to="/" className="font-display text-lg font-extrabold lg:hidden">OmicsDB</Link>
+        <div className="hidden text-sm text-mute lg:block">Integrated Omics & Bioinformatics Research Platform · Bioinformatics · Agriculture</div>
         <button className="btn-ghost" aria-label="Toggle light and dark theme" onClick={() => setTheme(dark ? "light" : "dark")}>
           {dark ? <Sun size={18} /> : <Moon size={18} />}<span className="sr-only">{theme}</span>
         </button>

@@ -7,32 +7,68 @@ import { useBookmarks, useTheme, type Theme } from "../utils/storage";
 export function About() {
   return (
     <div className="page max-w-4xl">
-      <PageHeader title="About AgriNext" subtitle="A research portal that joins biotechnology, bioinformatics and agriculture." />
+      <PageHeader title="About OmicsDB" subtitle="A research portal that joins biotechnology, bioinformatics and agriculture." />
       <div className="space-y-8">
         <section><h2 className="text-xl font-bold">Mission</h2><p className="mt-2 text-mute">Make core bioinformatics analysis and trustworthy scientific resources easy to reach for students, researchers and agricultural scientists.</p></section>
         <section><h2 className="text-xl font-bold">Vision</h2><p className="mt-2 text-mute">A single place where a sequence, a paper and a field problem can be explored together.</p></section>
         <section><h2 className="text-xl font-bold">Scientific objectives</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-mute"><li>Provide transparent sequence analysis built on open-source Biopython.</li><li>Connect to official services (NCBI BLAST, PubMed, EBI Clustal Omega, Plant.id) rather than imitating them.</li><li>Curate links to authoritative databases, software and journals.</li><li>Support plant science with a disease scanner and an agriculture knowledge portal.</li></ul></section>
         <section><h2 className="text-xl font-bold">Applications</h2><p className="mt-2 text-mute">Teaching molecular biology, preparing sequences for cloning or primer design, first-pass homology searches, literature review, and quick crop-health checks.</p></section>
-        <section><h2 className="text-xl font-bold">Honest limits</h2><p className="mt-2 text-mute">AgriNext is a student-built project. Its tools are meant for exploration and learning; validate important findings with established pipelines.</p></section>
+        <section><h2 className="text-xl font-bold">Honest limits</h2><p className="mt-2 text-mute">OmicsDB is a student-built project. Its tools are meant for exploration and learning; validate important findings with established pipelines.</p></section>
         <Link to="/tools" className="btn-primary inline-flex">Explore the tools</Link>
       </div>
     </div>
   );
 }
 
+
 export function Team() {
   return (
     <div className="page max-w-3xl">
-      <PageHeader title="Team" subtitle="The people behind AgriNext." />
-      <div className="card p-6">
-        <h2 className="text-xl font-bold">AgriNext Team</h2>
-        <p className="mt-3"><b>Project Developer:</b> Khushi Pagar and Nikhil Gosavi</p>
-        <p className="mt-3 text-sm text-mute">Questions, corrections or collaboration ideas are welcome via the <Link className="underline" to="/contact">contact form</Link>.</p>
+      <PageHeader
+        title="Our Team"
+        subtitle="Meet the people behind OmicsDB."
+      />
+
+      <div className="space-y-5">
+        <section className="card p-6">
+          <h2 className="text-xl font-bold">Project Developers</h2>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-line p-4">
+              <h3 className="text-lg font-semibold">Khushi Pagar</h3>
+              <p className="mt-1 text-sm text-accent">Project Developer</p>
+            </div>
+
+            <div className="rounded-xl border border-line p-4">
+              <h3 className="text-lg font-semibold">Nikhil Gosavi</h3>
+              <p className="mt-1 text-sm text-accent">Project Developer</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="card p-6">
+          <h2 className="text-xl font-bold">Project Guide</h2>
+          <div className="mt-4 rounded-xl border border-line p-4">
+            <h3 className="text-lg font-semibold">Dr. Varsha Rani</h3>
+            <p className="mt-1 text-sm text-accent">Project Guide</p>
+          </div>
+        </section>
+
+        <section className="card p-6">
+          <h2 className="text-lg font-bold">Get in Touch</h2>
+          <p className="mt-2 text-sm text-mute">
+            Questions, suggestions and research collaboration ideas are welcome.
+          </p>
+          <Link className="btn-primary mt-4 inline-flex" to="/contact">
+            Contact OmicsDB Team
+          </Link>
+        </section>
       </div>
     </div>
   );
 }
+
 
 export function Contact() {
   const [f, setF] = useState({ name: "", email: "", subject: "", message: "" });
@@ -57,7 +93,7 @@ export function Contact() {
       {errs[k] && <p role="alert" className="mt-1 text-sm text-red-500">{errs[k]}</p>}</div>);
   return (
     <div className="page max-w-2xl">
-      <PageHeader title="Contact" subtitle="Send a message to the AgriNext Team." />
+      <PageHeader title="Contact" subtitle="Send a message to the OmicsDB Team." />
       {state === "done" && <Notice>Thanks — your message was saved. The team will read it.</Notice>}
       <form onSubmit={submit} className="card space-y-4 p-6" noValidate>
         {field("name", "Name")}{field("email", "Email")}{field("subject", "Subject")}{field("message", "Message", true)}
@@ -87,11 +123,11 @@ export function Settings() {
         {down ? <p className="mt-3 text-sm text-amber-600">The backend is not reachable. Start it (see QUICKSTART.md) or set VITE_API_URL.</p> : !s ? <p className="mt-3 text-sm text-mute">Checking…</p> : (
           <ul className="mt-3">{row("PubMed search", s.pubmed)}{row("NCBI BLAST", s.blast)}{row("NCBI API key (optional, faster limits)", s.ncbi_api_key)}{row("Clustal Omega (EBI)", s.ebi_email, "EBI_EMAIL")}{row("Plant.id", s.plant_id, "PLANT_ID_API_KEY")}</ul>)}</section>
       <section className="card p-6"><h2 className="text-lg font-bold">Privacy</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mute"><li>Theme and saved papers stay in your browser's local storage.</li><li>Sequences you analyze locally are processed by the AgriNext backend and are not stored.</li><li>BLAST and Clustal Omega sequences are sent to NCBI and EMBL-EBI; plant photos are sent to Plant.id. Their privacy policies apply.</li><li>Contact messages (name, email, subject, message) are saved in the AgriNext database.</li><li>API keys live only on the server and are never sent to the browser.</li></ul></section>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mute"><li>Theme and saved papers stay in your browser's local storage.</li><li>Sequences you analyze locally are processed by the OmicsDB backend and are not stored.</li><li>BLAST and Clustal Omega sequences are sent to NCBI and EMBL-EBI; plant photos are sent to Plant.id. Their privacy policies apply.</li><li>Contact messages (name, email, subject, message) are saved in the OmicsDB database.</li><li>API keys live only on the server and are never sent to the browser.</li></ul></section>
     </div>
   );
 }
 
 export function NotFound() {
-  return <div className="page text-center"><h1 className="text-4xl font-extrabold">Page not found</h1><p className="mt-3 text-mute">That address doesn't exist on AgriNext.</p><Link to="/" className="btn-primary mt-6 inline-flex">Back to Home</Link></div>;
+  return <div className="page text-center"><h1 className="text-4xl font-extrabold">Page not found</h1><p className="mt-3 text-mute">That address doesn't exist on OmicsDB.</p><Link to="/" className="btn-primary mt-6 inline-flex">Back to Home</Link></div>;
 }
