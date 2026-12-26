@@ -1,8 +1,32 @@
+
+import os
+import tempfile
+import uuid
+from pathlib import Path
+
+test_db = Path(tempfile.gettempdir()) / f"omicsdb_test_{uuid.uuid4().hex}.db"
+os.environ["DATABASE_URL"] = "sqlite:///" + str(test_db)
+os.environ["JWT_SECRET_KEY"] = "omicsdb-pytest-secret-key-2026-very-long"
+
 from fastapi.testclient import TestClient
 from app.main import app
+from app import auth, db
 
-c = TestClient(app)
+with db.conn() as conn:
+    conn.execute(
+        """INSERT INTO users
+        (name, email, password_hash, institution, research_field, is_verified)
+        VALUES (?, ?, ?, ?, ?, 1)""",
+        ("Test User", "pytest@omicsdb.test", "unused", "Test Institute", "Bioinformatics"),
+    )
+    user = conn.execute(
+        "SELECT id, email FROM users WHERE email = ?",
+        ("pytest@omicsdb.test",),
+    ).fetchone()
 
+token = auth.create_access_token(user["id"], user["email"])
+c = TestClient(app, headers={"Authorization": f"Bearer {token}"})
+unauthenticated_client = TestClient(app)
 
 def test_health():
     assert c.get("/api/health").json() == {"status": "ok"}
@@ -78,3 +102,11 @@ def test_phenotype_accepts_each_visible_plant_part():
 def test_phenotype_rejects_unknown_part_and_invalid_image():
     assert c.post("/api/plant/phenotype?plant_part=seed", files={"image": ("x.png", b"bad", "image/png")}).status_code == 422
     assert c.post("/api/plant/phenotype?plant_part=leaf", files={"image": ("x.png", b"bad", "image/png")}).status_code == 422
+
+
+def test_protected_endpoint_rejects_unauthenticated_request():
+    response = unauthenticated_client.post(
+        "/api/dna/analyze",
+        json={"sequence": "ATGC"},
+    )
+    assert response.status_code == 401

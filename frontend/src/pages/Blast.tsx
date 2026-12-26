@@ -13,6 +13,7 @@ export default function Blast() {
   const [rid, setRid] = useState<string | null>(null), [status, setStatus] = useState<string | null>(null), [started, setStarted] = useState(0);
   const [res, setRes] = useState<BlastResults | null>(null), [err, setErr] = useState<string | null>(null), [busy, setBusy] = useState(false);
   const [elapsed, setElapsed] = useState(0);
+  const [estimated, setEstimated] = useState<number | null>(null);
 
   useEffect(() => { api.blastOptions().then(setOpts).catch(() => setOpts({ blastn: ["nt"], blastp: ["nr"], blastx: ["nr"], tblastn: ["nt"], tblastx: ["nt"] })); }, []);
   useEffect(() => { if (opts[program] && !opts[program].includes(db)) setDb(opts[program][0]); }, [program, opts, db]);
@@ -20,10 +21,10 @@ export default function Blast() {
 
   const submit = async () => {
     setErr(null); setRes(null); setBusy(true); setStatus(null);
-    try { const r = await api.blastSubmit({ program, database: db, sequence: seq, evalue, hitlist_size: hits }); setRid(r.rid); setStatus("WAITING"); setStarted(Date.now()); }
+    try { const r = await api.blastSubmit({ program, database: db, sequence: seq, evalue, hitlist_size: hits }); setRid(r.rid);setEstimated(r.estimated_seconds); setStatus("WAITING"); setStarted(Date.now()); }
     catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   };
-  usePoll(!!rid && !res && status === "WAITING", 15000, async () => {
+  usePoll(!!rid && !res && status === "WAITING", 60000, async () => {
     try {
       const s = (await api.blastStatus(rid!)).status; setStatus(s);
       if (s === "READY") { setRes(await api.blastResults(rid!)); return true; }
@@ -48,7 +49,16 @@ export default function Blast() {
       <ErrorBox message={err} />
       {rid && (
         <div className="card mt-6 p-5 text-sm">
-          <div><b>Job ID (RID):</b> <code>{rid}</code> · <b>Status:</b> {status}{status === "WAITING" ? ` · ${elapsed}s elapsed (checks every 15 s)` : ""}</div>
+          <div>
+  <b>Job ID (RID):</b> <code>{rid}</code> · <b>Status:</b> {status}
+  {status === "WAITING" && (
+    <>
+      {` · ${elapsed}s elapsed`}
+      {estimated !== null && ` · NCBI initial estimate: ${estimated}s`}
+      {" · Checking every 60 s"}
+    </>
+  )}
+</div>
           {status === "WAITING" && <Spinner label="Waiting for NCBI…" />}
           {status === "NO_HITS" && <p className="mt-2">NCBI reports no significant hits for this query.</p>}
           {status === "FAILED" && <p className="mt-2">NCBI reported that the job failed.</p>}
@@ -62,7 +72,17 @@ export default function Blast() {
           <div className="space-y-4">
             {res.hits.map((h, i) => (
               <details key={h.id + i} className="card p-4" open={i === 0}>
-                <summary className="cursor-pointer font-semibold">{h.description || h.accession}<span className="ml-2 text-sm font-normal text-mute">{h.accession} · {h.length} · best E {h.hsps[0]?.evalue.toExponential(1)} · {h.hsps[0]?.identity_percent}% identity</span></summary>
+<summary className="cursor-pointer font-semibold">
+  {h.description || h.accession}
+  <span className="ml-2 text-sm font-normal text-mute">
+    {h.accession} · {h.length}
+    · best E {h.hsps[0]?.evalue.toExponential(1)}
+    · {h.hsps[0]?.identity_percent}% identity
+    · Alignment {h.hsps[0]?.align_len} bp
+    · Query coverage {res.query_length ? (((h.hsps[0]?.query_to - h.hsps[0]?.query_from + 1) / res.query_length) * 100).toFixed(1) : 0}%
+    · Gaps {h.hsps[0]?.gaps}
+  </span>
+</summary>
                 {h.url && <ExtLink href={h.url} className="btn-ghost mt-3 inline-flex !py-1.5">{h.accession} at NCBI</ExtLink>}
                 {h.hsps.slice(0, 2).map((p, j) => (
                   <div key={j} className="mt-3">

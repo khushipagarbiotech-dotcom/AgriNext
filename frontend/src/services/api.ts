@@ -96,3 +96,40 @@ export const api = {
   },
   contact: (body: Record<string, string>) => request<{ ok: boolean; message: string }>("/api/contact", json(body)),
 };
+export type AuthUser = {
+  id: number;
+  name: string;
+  email: string;
+  institution: string;
+  research_field: string;
+  is_verified: number;
+  role: string;
+  created_at: string;
+};
+
+export type AuthResponse = {
+  access_token: string;
+  token_type: string;
+};
+
+export const authApi = {
+  register: (body: {
+    name: string;
+    email: string;
+    password: string;
+    institution: string;
+    research_field: string;
+  }) => request<{
+    message: string;
+    user_id: number;
+    email_verification_required: boolean;
+  }>("/api/auth/register", json(body)),
+
+  login: (email: string, password: string) =>
+    request<AuthResponse>("/api/auth/login", json({ email, password })),
+
+  me: (token: string) =>
+    request<AuthUser>("/api/auth/me", {
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+};
