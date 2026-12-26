@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+backend/database/*.db
+.vscode/*
+!.vscode/extensions.json
+
+# Local databases and backups
+database/
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.backup_*
+
+# Local account maintenance scripts
+backend/generate_verification.py
+backend/reset_password.py
+
+# Vite cache
+frontend/.vite/
