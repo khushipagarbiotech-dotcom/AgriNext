@@ -1,0 +1,12 @@
+{
+  "name": "agrinext",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AgriNext: biotechnology + bioinformatics + agriculture portal",
+  "scripts": {
+    "install:all": "npm --prefix frontend install",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend run test"
+  }
+}

@@ -17,12 +17,11 @@ PLANT_ID = "https://plant.id/api/v3"
 
 BLAST_PROGRAMS = {"blastn", "blastp", "blastx", "tblastn", "tblastx"}
 BLAST_DBS = {
-    "blastn": ["nt", "refseq_rna", "refseq_representative_genomes"],
+    "blastn": ["nt", "core_nt", "refseq_rna"],
     "blastp": ["nr", "swissprot", "refseq_protein", "pdb"],
-    "blastx": ["nr", "swissprot", "refseq_protein"],
-    "tblastn": ["nt", "refseq_rna"],
-    "tblastx": ["nt", "refseq_rna"],
-}
+    "blastx": ["nr", "swissprot", "refseq_protein", "pdb"],
+    "tblastn": ["nt", "core_nt", "refseq_rna"],
+    "tblastx": ["nt", "core_nt", "refseq_rna"],}
 
 
 class ServiceError(Exception):
