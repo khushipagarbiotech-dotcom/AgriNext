@@ -18,3 +18,7 @@ database/
 *.sqlite3
 *.zip
 *.backup_*
+
+# Local account maintenance scripts
+backend/generate_verification.py
+backend/reset_password.py
